@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch the desktop wallpaper setting for the boot splash
+
+[Path]
+PathChanged=@HOME@/.config/quickshell/wall/config.json
+
+[Install]
+WantedBy=paths.target

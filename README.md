@@ -4,18 +4,22 @@ Arch + Hyprland 0.57 (Lua config) with the **shade** desktop:
 
 - [shade-shell](https://github.com/fran2402/shade-shell): the Quickshell shell (bar, drawer, launcher, notifications, lock), lives in `~/.config/quickshell`
 - [shade-apps](https://github.com/fran2402/shade-apps): Qt Quick apps (pdf, editor, files, settings, video, photos, organizer)
-- this repo: hypr, kitty, nvim (NvChad), zsh (oh-my-zsh), rofi, zathura, yazi, btop, elio, clipse, Phosphor fonts
+- this repo: hypr, kitty, nvim (NvChad), zsh (oh-my-zsh), rofi, zathura, yazi, btop, elio, clipse, Phosphor fonts,
+  and the `arch-wall` Plymouth boot splash (`~/.config/bootsplash`, see its README)
 
 ## Install
 
 ```sh
 git clone https://github.com/fran2402/dotfiles ~/Projects/dotfiles
-~/Projects/dotfiles/install.sh            # or --no-pkgs to skip pacman/AUR
+~/Projects/dotfiles/install.sh            # --no-pkgs: skip pacman/AUR, --no-bootsplash: skip the boot splash
 ```
 
 It installs the packages (pacman + yay), oh-my-zsh, symlinks everything in `home/` into `$HOME`
 (anything it would replace goes to `~/.dotfiles-backup/<time>/`), clones shade-shell into
-`~/.config/quickshell` and shade-apps into `~/Projects/shade-apps` (`SHADE_APPS_DIR` to change) and builds them.
+`~/.config/quickshell` and shade-apps into `~/Projects/shade-apps` (`SHADE_APPS_DIR` to change) and builds them,
+then installs the boot splash with `sudo ~/.config/bootsplash/install.sh` (GRUB only: it adds the `plymouth` and
+`bootsplash-clock` initramfs hooks, `splash` to the kernel command line, quiets GRUB, and on Lenovo laptops
+swaps the firmware logo).
 Re-running it updates the repos and relinks.
 
 ## Update this repo from the live system

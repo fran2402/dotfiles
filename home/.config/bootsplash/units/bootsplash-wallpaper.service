@@ -1,0 +1,16 @@
+[Unit]
+Description=Update the boot splash background from the desktop wallpaper
+Documentation=file://@HOME@/.config/bootsplash/README.md
+
+[Service]
+Type=oneshot
+User=@USER@
+Nice=10
+# blur as the user; install + rebuild the initramfs as root (only if the picture changed)
+ExecStart=@HOME@/.config/bootsplash/make-bg
+ExecStartPost=+/usr/local/bin/bootsplash-install-bg @HOME@/.cache/bootsplash/bg.png
+# the path unit doesn't see changes while this runs (~20 s with mkinitcpio): if the
+# wallpaper changed meanwhile, make-bg --stale exits 75 and systemd runs the update again
+ExecStartPost=@HOME@/.config/bootsplash/make-bg --stale
+RestartForceExitStatus=75
+RestartSec=1

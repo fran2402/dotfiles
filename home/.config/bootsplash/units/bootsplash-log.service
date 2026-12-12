@@ -1,0 +1,15 @@
+[Unit]
+Description=Show boot progress on the splash screen
+Documentation=file://@HOME@/.config/bootsplash/README.md
+DefaultDependencies=no
+After=systemd-journald.service plymouth-start.service
+Conflicts=shutdown.target
+Before=shutdown.target
+ConditionKernelCommandLine=splash
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/bootsplash-log
+
+[Install]
+WantedBy=sysinit.target

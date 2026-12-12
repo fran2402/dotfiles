@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+# Lenovo firmware boot logo → the arch-wall logo on the theme's dark colour, at the same
+# place Plymouth draws it, so the firmware → splash hand-off doesn't jump.
+#
+#   sudo ./firmware-logo on     # make the image, put it on the ESP, turn the custom logo on
+#   sudo ./firmware-logo off    # back to the Lenovo logo (the image stays on the ESP)
+#
+# This is the firmware's own custom-logo feature (what Lenovo Vantage uses on Windows):
+#   LBLDESP  byte 4 = on/off, bytes 5–8 / 9–12 = required width / height (LE)
+#   LBLDVC   bytes 8–11 = CRC-32 of the first 512 bytes of the image file (LE)
+#   image    <ESP>/EFI/Lenovo/Logo/mylogo_<W>x<H>.png
+# (offsets are into the efivarfs file, i.e. after its 4-byte attribute word; layout from
+# LenovoLegionLinux). The first "on" saves the original variables in firmware-logo-backup/.
+import os, shutil, subprocess, sys, zlib
+from PIL import Image
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+VARS = "/sys/firmware/efi/efivars"
+LBLDESP = f"{VARS}/LBLDESP-871455d0-5576-4fb8-9865-af0824463b9e"
+LBLDVC = f"{VARS}/LBLDVC-871455d1-5576-4fb8-9865-af0824463c9f"
+LOGO_DIR = "/boot/EFI/Lenovo/Logo"
+BG = (15, 15, 31)                      # Window.SetBackground*Color(0.06, 0.06, 0.12)
+
+
+def write_var(path, data):
+    subprocess.run(["chattr", "-i", path], check=True)
+    try:
+        fd = os.open(path, os.O_WRONLY)
+        try:
+            if os.write(fd, data) != len(data):   # efivarfs needs it in one write
+                raise OSError(f"short write to {path}")
+        finally:
+            os.close(fd)
+    finally:
+        subprocess.run(["chattr", "+i", path], check=True)
+
+
+def make_image(w, h, dest):
+    # same geometry as arch-wall.script: logo 30% of the width, centred at 36% height
+    logo = Image.open(f"{HERE}/theme/logo.png").convert("RGBA")
+    lw = int(w * 0.30)
+    lh = int(logo.height * lw / logo.width)
+    logo = logo.resize((lw, lh), Image.LANCZOS)
+    img = Image.new("RGB", (w, h), BG)
+    img.paste(logo, ((w - lw) // 2, int(h * 0.36 - lh / 2)), logo)
+    img.save(dest, "PNG", optimize=True)
+
+
+def on():
+    desp = open(LBLDESP, "rb").read()
+    vc = open(LBLDVC, "rb").read()
+    if len(desp) < 13 or len(vc) < 12:
+        sys.exit("unexpected LBLDESP/LBLDVC layout; not touching them")
+    w = int.from_bytes(desp[5:9], "little")
+    h = int.from_bytes(desp[9:13], "little")
+    if not (0 < w <= 8192 and 0 < h <= 8192):
+        sys.exit(f"LBLDESP asks for {w}x{h}; not touching it")
+
+    backup = f"{HERE}/firmware-logo-backup"
+    if not os.path.isdir(backup):
+        os.makedirs(backup)
+        shutil.copy(LBLDESP, f"{backup}/LBLDESP")
+        shutil.copy(LBLDVC, f"{backup}/LBLDVC")
+
+    # image first, so the firmware never sees the flag on without a file
+    if os.path.isdir(LOGO_DIR):
+        shutil.rmtree(LOGO_DIR)
+    os.makedirs(LOGO_DIR)
+    dest = f"{LOGO_DIR}/mylogo_{w}x{h}.png"
+    make_image(w, h, dest)
+    os.sync()
+    crc = zlib.crc32(open(dest, "rb").read(512)) & 0xFFFFFFFF
+
+    write_var(LBLDVC, vc[:8] + crc.to_bytes(4, "little") + vc[12:])
+    write_var(LBLDESP, desp[:4] + b"\x01" + desp[5:])
+    print(f"firmware logo on: {dest} ({w}x{h}, crc {crc:08x})")
+
+
+def off():
+    desp = open(LBLDESP, "rb").read()
+    write_var(LBLDESP, desp[:4] + b"\x00" + desp[5:])
+    print("firmware logo off (Lenovo default)")
+
+
+if __name__ == "__main__":
+    if os.geteuid() != 0 or sys.argv[1:] not in (["on"], ["off"]):
+        sys.exit(f"usage: sudo {sys.argv[0]} on|off")
+    if not os.path.exists(LBLDESP):
+        sys.exit("this firmware has no Lenovo custom-logo variables (LBLDESP)")
+    on() if sys.argv[1] == "on" else off()

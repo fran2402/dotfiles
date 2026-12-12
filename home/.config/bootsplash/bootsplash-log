@@ -1,0 +1,78 @@
+#!/usr/bin/python3
+"""Stream systemd's boot results to the arch-wall splash (installed to /usr/local/bin,
+run by bootsplash-log.service).
+
+Follows this boot's journal from its start and, for every unit systemd finishes
+starting, sends the line it would print on the console ("Started Network Manager.",
+"Failed to start …") with its result and time since boot:
+
+    plymouth display-message --text='@@O   2.611Started Network Manager.'
+                                      ^^ kind, 8-char seconds, message
+
+kinds: W welcome, O ok, F failed, D dependency, T timeout, S "See 'systemctl status …'".
+The theme (arch-wall.script, message()) draws them. Exits when the splash goes away.
+"""
+import json
+import select
+import subprocess
+import sys
+import time
+
+RESULTS = {"done": "O", "failed": "F", "dependency": "D", "timeout": "T"}
+MAX_LEN = 72             # longer messages are cut, so a line fits the splash
+LIFETIME = 180           # seconds; the splash is long gone by then
+
+
+def splash_up():
+    return subprocess.run(["plymouth", "--ping"]).returncode == 0
+
+
+def send(kind, seconds, text):
+    ts = f"{seconds:8.3f}" if seconds is not None else " " * 8
+    if len(text) > MAX_LEN:
+        text = text[:MAX_LEN - 1] + "…"
+    return subprocess.run(["plymouth", "display-message", f"--text=@@{kind}{ts}{text}"]).returncode == 0
+
+
+def main():
+    if not splash_up():
+        return
+    journal = subprocess.Popen(
+        ["journalctl", "--boot", "--follow", "--lines=all", "--output=json", "_PID=1"],
+        stdout=subprocess.PIPE, text=True)
+    welcomed = False
+    deadline = time.monotonic() + LIFETIME
+    try:
+        while time.monotonic() < deadline:
+            ready, _, _ = select.select([journal.stdout], [], [], 1.0)
+            if not ready:
+                if not splash_up():
+                    return
+                continue
+            line = journal.stdout.readline()
+            if not line:
+                return
+            try:
+                entry = json.loads(line)
+            except ValueError:
+                continue
+            kind = RESULTS.get(entry.get("JOB_RESULT"))
+            msg = entry.get("MESSAGE")
+            if not kind or entry.get("JOB_TYPE") != "start" or not isinstance(msg, str):
+                continue
+            if "skipped" in msg or msg.startswith("Condition check"):
+                continue                  # systemd doesn't print these on the console either
+            seconds = int(entry.get("__MONOTONIC_TIMESTAMP", 0)) / 1e6
+            if not welcomed:
+                welcomed = True
+                send("W", seconds, "Welcome to Arch Linux!")
+            if not send(kind, seconds, msg):
+                return                    # splash gone
+            if kind != "O" and entry.get("UNIT"):
+                send("S", seconds, f"See 'systemctl status {entry['UNIT']}' for details.")
+    finally:
+        journal.terminate()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

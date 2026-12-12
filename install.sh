@@ -3,7 +3,9 @@
 # (~/.config/quickshell) and the shade apps (built into ~/.local).
 #
 #   ./install.sh            everything
-#   ./install.sh --no-pkgs  skip package installation (just link + clone + build)
+#   ./install.sh --no-pkgs        skip package installation (just link + clone + build)
+#   ./install.sh --no-bootsplash  skip the arch-wall Plymouth boot splash (needs GRUB; edits
+#                                 mkinitcpio.conf, /etc/default/grub, and on Lenovo the firmware logo)
 #
 # Files that would be replaced are moved to ~/.dotfiles-backup/<time>/ first. Safe to re-run.
 set -euo pipefail
@@ -35,8 +37,8 @@ PACMAN_PKGS=(
     zathura zathura-pdf-mupdf zathura-cb zathura-djvu zathura-ps
     # shade-apps build + runtime (see shade-apps/README.md)
     git cmake qt6-base qt6-declarative libmupdf ripgrep libarchive ffmpeg mpv perl-image-exiftool
-    # fonts
-    noto-fonts noto-fonts-emoji
+    # fonts (JetBrains Mono Nerd: the boot splash's log font)
+    noto-fonts noto-fonts-emoji ttf-jetbrains-mono-nerd
 )
 AUR_PKGS=(maplemono-ttf clipse elio bibata-cursor-theme-bin)
 
@@ -99,6 +101,15 @@ install_shade() {
     "$SHADE_APPS_DIR/install.sh"
 }
 
+install_bootsplash() {
+    say "boot splash (Plymouth arch-wall)"
+    if [ ! -f /etc/default/grub ] || ! command -v grub-mkconfig >/dev/null; then
+        echo "note: skipped, the splash installer expects GRUB (see ~/.config/bootsplash/README.md)"
+        return 0
+    fi
+    sudo "$HOME/.config/bootsplash/install.sh" || echo "warning: boot splash install failed"
+}
+
 finish() {
     say "finishing touches"
     # glass cursor (Bibata-Modern-Glass, used by hyprland.lua) made from Bibata-Modern-Classic
@@ -119,10 +130,19 @@ finish() {
 }
 
 [ -f /etc/arch-release ] || { echo "this installer is for Arch Linux" >&2; exit 1; }
-[ "${1:-}" = --no-pkgs ] || install_pkgs
+PKGS=1 BOOTSPLASH=1
+for arg in "$@"; do
+    case $arg in
+        --no-pkgs) PKGS=0 ;;
+        --no-bootsplash) BOOTSPLASH=0 ;;
+        *) echo "unknown option: $arg" >&2; exit 1 ;;
+    esac
+done
+[ "$PKGS" = 1 ] && install_pkgs
 install_ohmyzsh
 link_dotfiles
 install_shade
+[ "$BOOTSPLASH" = 1 ] && install_bootsplash
 finish
 [ -d "$BACKUP" ] && echo "replaced files are in $BACKUP"
 say "done: log into Hyprland (it starts 'qs -c wall' and 'qs -c shade')"

@@ -1,0 +1,45 @@
+#!/bin/bash
+# Blur the current desktop wallpaper (quickshell wall's config.json → "image") into
+# ~/.cache/bootsplash/bg.png at the built-in panel's resolution, and take its Material You
+# colours (palette.py) into ~/.cache/bootsplash/palette. Runs as the user, from
+# bootsplash-wallpaper.service; skips the work when the wallpaper hasn't changed.
+#   make-bg --stale    exit 75 if the wallpaper setting no longer matches what was made
+#                      (it changed while the service ran; the unit then runs again)
+set -euo pipefail
+
+here=$(dirname "$(readlink -f "$0")")
+cfg=$HOME/.config/quickshell/wall/config.json
+out=$HOME/.cache/bootsplash
+mkdir -p "$out"
+
+img=$(python3 -c 'import json, os, sys; print(os.path.expanduser(json.load(open(sys.argv[1]))["image"]))' "$cfg")
+# Hyprland's blur size / brightness as shade-settings last set them (frost.py's own defaults otherwise).
+# The wall shell runs this as the user when they change; this service only on a new picture.
+read -r fsize fbright < <(python3 -c '
+import json, sys
+try: c = json.load(open(sys.argv[1]))
+except Exception: c = {}
+print(int(c.get("glass.blur", 2)), float(c.get("glass.brightness", 0.72)))' "$HOME/.config/shade/settings.json")
+[[ -f $img ]] || { echo "wallpaper not found: $img" >&2; exit 1; }
+
+# panel resolution: the first mode of the first connected internal display
+mode=$(cat /sys/class/drm/card*-eDP-*/modes 2>/dev/null | head -1)
+[[ $mode =~ ^([0-9]+)x([0-9]+)$ ]] || mode=1920x1200
+W=${mode%x*} H=${mode#*x}
+
+# bump v= when the look (frost.py, palette.py) changes, so the next run redoes it
+key="v=5,s$fsize,b$fbright $mode $(stat -c '%s %Y' -- "$img") $img"   # first field: no spaces (the wall reads field 2 on)
+current=$(cat "$out/key" 2>/dev/null || true)
+
+if [[ ${1:-} == --stale ]]; then
+    [[ $current == "$key" ]] || { echo "wallpaper changed during the update; again" >&2; exit 75; }
+    exit 0
+fi
+[[ -f $out/bg.png && -f $out/palette && $current == "$key" ]] && exit 0
+
+# Hyprland's frosted glass over the wallpaper, as a window covering the screen would show it
+/usr/bin/python3 "$here/frost.py" "$img" "$out/bg.png.tmp" "$W" "$H" "$fsize" "$fbright"
+/usr/bin/python3 "$here/palette.py" "$img" > "$out/palette.tmp"
+mv -f "$out/bg.png.tmp" "$out/bg.png"
+mv -f "$out/palette.tmp" "$out/palette"
+printf '%s' "$key" > "$out/key"

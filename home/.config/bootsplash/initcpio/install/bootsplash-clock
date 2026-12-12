@@ -1,0 +1,9 @@
+#!/bin/bash
+
+build() {
+  add_runscript             # plymouth itself comes from the plymouth hook, listed before this one
+}
+
+help() {
+  echo "Sends the kernel uptime to the arch-wall splash for its boot clock (after 'plymouth')."
+}

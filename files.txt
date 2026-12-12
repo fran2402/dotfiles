@@ -16,6 +16,7 @@
 .config/clipse/custom_theme.json
 .config/shade/settings.json
 .config/shade/shade-apps.conf
+.config/bootsplash
 .local/share/fonts/phosphor
 .local/share/fonts/duotone
 .oh-my-zsh/themes/stimac.zsh-theme

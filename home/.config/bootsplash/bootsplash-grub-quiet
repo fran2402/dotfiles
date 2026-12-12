@@ -1,0 +1,7 @@
+#!/bin/bash
+# Drop GRUB's "Loading Linux linux ..." / "Loading initial ramdisk ..." lines and rebuild
+# grub.cfg. 10_linux is not a pacman backup file, so a grub upgrade puts them back;
+# /etc/pacman.d/hooks/bootsplash-grub-quiet.hook runs this again after each one.
+set -euo pipefail
+sed -i -E '/^\techo\t.*\$message.*grub_quote/d' /etc/grub.d/10_linux
+grub-mkconfig -o /boot/grub/grub.cfg

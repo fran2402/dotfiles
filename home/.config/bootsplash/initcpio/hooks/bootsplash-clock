@@ -1,0 +1,14 @@
+#!/usr/bin/ash
+# Tell the arch-wall splash when plymouthd started, in seconds since the kernel started.
+# Plymouth's own clock counts from its start, so the splash adds this to show time since
+# boot (see arch-wall.script, sync_clock). Using the start time rather than "now" keeps it
+# right even when plymouth delivers the message late. Runs right after the plymouth hook.
+
+run_hook() {
+  local pid stat ticks
+  read -r pid < /run/plymouth/pid || return 0
+  read -r stat < "/proc/$pid/stat" || return 0
+  set -- $stat
+  ticks=${22}                                    # starttime, in 1/100 s since boot
+  plymouth display-message --text="@@C$((ticks / 100)).$((ticks % 100 / 10))$((ticks % 10))"
+}
