@@ -1,0 +1,1079 @@
+# Generated from the wallpaper by ~/.config/quickshell/shade/scripts/apptheme.py
+# (Material You, dark). Edits are overwritten on the next wallpaper change.
+
+[palette]
+bg = "none"
+chrome = "none"
+panel = "none"
+panel_alt = "none"
+surface = "none"
+elevated = "none"
+button_bg = "none"
+button_disabled_bg = "none"
+sidebar_active = "none"
+accent_soft = "none"
+chrome_alt = "#1d1e17"
+path_bg = "#0f100a"
+chip_text = "#252606"
+border = "#48493d"
+text = "#dedfd4"
+muted = "#717366"
+accent = "#b9be71"
+accent_text = "#eeefe8"
+selected_bg = "#383b1b"
+selected_border = "#d2d88a"
+selection_bar = "#c9ba4c"
+yank_bar = "#9cc86c"
+cut_bar = "#fd9976"
+progress_bar = "#b9be71"
+trash_bar = "#d88669"
+restore_bar = "#b8bb97"
+
+[preview.code]
+fg = "#dedfd4"
+bg = "none"
+selection_bg = "#383b1b"
+selection_fg = "#eeefe8"
+caret = "#b9be71"
+line_highlight = "none"
+line_number = "#5b5c4f"
+comment = "#717366"
+string = "#9cc86c"
+constant = "#eca851"
+keyword = "#80c8b2"
+function = "#b9be71"
+type = "#d1d5b0"
+parameter = "#c9ba4c"
+tag = "#2bd2c2"
+operator = "#37ebda"
+macro = "#ffc075"
+invalid = "#ffbba4"
+
+[classes.directory]
+color = "#b9be71"
+
+[classes.symlink_directory]
+color = "#b9be71"
+
+[classes.broken_symlink]
+color = "#fd9976"
+
+[classes.code]
+color = "#2bd2c2"
+
+[classes.config]
+color = "#80c8b2"
+
+[classes.document]
+color = "#9cc86c"
+
+[classes.license]
+color = "#c9ba4c"
+
+[classes.image]
+color = "#37ebda"
+
+[classes.audio]
+color = "#e2d059"
+
+[classes.video]
+color = "#9ae3cb"
+
+[classes.archive]
+color = "#eca851"
+
+[classes.font]
+color = "#6db59f"
+
+[classes.data]
+color = "#afe07b"
+
+[classes.file]
+color = "#bebfb1"
+
+[directories.".angular"]
+color = "#fd9976"
+
+[directories.".astro"]
+color = "#5ec2ff"
+
+[directories.".cache"]
+color = "#a9b9cd"
+
+[directories.".cargo"]
+color = "#eea654"
+
+[directories.".config"]
+color = "#d49ef3"
+
+[directories.".git"]
+color = "#a9b9cd"
+
+[directories.".github"]
+color = "#bebfb1"
+
+[directories.".idea"]
+color = "#f993ba"
+
+[directories.".next"]
+color = "#5ec2ff"
+
+[directories.".npm"]
+color = "#a5c665"
+
+[directories.".nuxt"]
+color = "#5ec2ff"
+
+[directories.".pnpm-store"]
+color = "#dfaf50"
+
+[directories.".ssh"]
+color = "#bebfb1"
+
+[directories.".svelte-kit"]
+color = "#5ec2ff"
+
+[directories.".venv"]
+color = "#c9ba4d"
+
+[directories.".vscode"]
+color = "#5ec2ff"
+
+[directories.".yarn"]
+color = "#5fd19c"
+
+[directories."Descargas"]
+color = "#cdb84b"
+
+[directories."Desktop"]
+color = "#6fc0ff"
+
+[directories."Documentos"]
+color = "#a5c665"
+
+[directories."Documents"]
+color = "#a5c665"
+
+[directories."Downloads"]
+color = "#cdb84b"
+
+[directories."Escritorio"]
+color = "#6fc0ff"
+
+[directories."Imagenes"]
+color = "#5fd19c"
+
+[directories."Imágenes"]
+color = "#5fd19c"
+
+[directories."Music"]
+color = "#e499e2"
+
+[directories."Musica"]
+color = "#e499e2"
+
+[directories."Música"]
+color = "#e499e2"
+
+[directories."Pictures"]
+color = "#5fd19c"
+
+[directories."Public"]
+color = "#5ec2ff"
+
+[directories."Publico"]
+color = "#5ec2ff"
+
+[directories."Público"]
+color = "#5ec2ff"
+
+[directories."Videos"]
+color = "#f993ba"
+
+[directories."Vídeos"]
+color = "#f993ba"
+
+[directories."__tests__"]
+color = "#5ec2ff"
+
+[directories."assets"]
+color = "#5ec2ff"
+
+[directories."bin"]
+color = "#5ec2ff"
+
+[directories."build"]
+color = "#5ec2ff"
+
+[directories."config"]
+color = "#5ec2ff"
+
+[directories."coverage"]
+color = "#5ec2ff"
+
+[directories."descargas"]
+color = "#cdb84b"
+
+[directories."desktop"]
+color = "#6fc0ff"
+
+[directories."dist"]
+color = "#5ec2ff"
+
+[directories."docs"]
+color = "#5ec2ff"
+
+[directories."documentos"]
+color = "#a5c665"
+
+[directories."documents"]
+color = "#a5c665"
+
+[directories."downloads"]
+color = "#cdb84b"
+
+[directories."escritorio"]
+color = "#6fc0ff"
+
+[directories."imagenes"]
+color = "#5fd19c"
+
+[directories."imágenes"]
+color = "#5fd19c"
+
+[directories."lib"]
+color = "#5ec2ff"
+
+[directories."music"]
+color = "#e499e2"
+
+[directories."musica"]
+color = "#e499e2"
+
+[directories."música"]
+color = "#e499e2"
+
+[directories."node_modules"]
+color = "#5ec2ff"
+
+[directories."out"]
+color = "#5ec2ff"
+
+[directories."pictures"]
+color = "#5fd19c"
+
+[directories."public"]
+color = "#5ec2ff"
+
+[directories."publico"]
+color = "#5ec2ff"
+
+[directories."público"]
+color = "#5ec2ff"
+
+[directories."scripts"]
+color = "#5ec2ff"
+
+[directories."src"]
+color = "#5ec2ff"
+
+[directories."target"]
+color = "#5ec2ff"
+
+[directories."temp"]
+color = "#5ec2ff"
+
+[directories."test"]
+color = "#5ec2ff"
+
+[directories."tests"]
+color = "#5ec2ff"
+
+[directories."tmp"]
+color = "#5ec2ff"
+
+[directories."vendor"]
+color = "#5ec2ff"
+
+[directories."venv"]
+color = "#c9ba4d"
+
+[directories."videos"]
+color = "#f993ba"
+
+[directories."vídeos"]
+color = "#f993ba"
+
+[extensions."a"]
+color = "#cfb47d"
+
+[extensions."aab"]
+color = "#58cccb"
+
+[extensions."apk"]
+color = "#9bc86c"
+
+[extensions."apkg"]
+color = "#5ec3ff"
+
+[extensions."appimage"]
+color = "#4dc6f9"
+
+[extensions."ass"]
+color = "#95b6ff"
+
+[extensions."astro"]
+color = "#bebfb1"
+
+[extensions."azw3"]
+color = "#cfb47d"
+
+[extensions."bash"]
+color = "#bebfb1"
+
+[extensions."bib"]
+color = "#bbbf54"
+
+[extensions."c"]
+color = "#63c2fb"
+
+[extensions."cbl"]
+color = "#59c3ff"
+
+[extensions."cbr"]
+color = "#cfb47d"
+
+[extensions."cbz"]
+color = "#cfb47d"
+
+[extensions."cer"]
+color = "#c9b95c"
+
+[extensions."cjs"]
+color = "#5ac3ff"
+
+[extensions."clj"]
+color = "#a9c466"
+
+[extensions."cljc"]
+color = "#a9c466"
+
+[extensions."cljs"]
+color = "#a9c466"
+
+[extensions."cls"]
+color = "#abc372"
+
+[extensions."cob"]
+color = "#59c3ff"
+
+[extensions."cobol"]
+color = "#59c3ff"
+
+[extensions."cocci"]
+color = "#76bffb"
+
+[extensions."cpp"]
+color = "#76bffb"
+
+[extensions."cpy"]
+color = "#59c3ff"
+
+[extensions."crt"]
+color = "#c9b95c"
+
+[extensions."cs"]
+color = "#98c87c"
+
+[extensions."csr"]
+color = "#c5b974"
+
+[extensions."css"]
+color = "#56d1a3"
+
+[extensions."csv"]
+color = "#8ccb79"
+
+[extensions."csx"]
+color = "#98c87c"
+
+[extensions."cts"]
+color = "#5ec3ff"
+
+[extensions."dart"]
+color = "#1bcee0"
+
+[extensions."deb"]
+color = "#ff968b"
+
+[extensions."desktop"]
+color = "#6fc0ff"
+
+[extensions."diff"]
+color = "#dfaf50"
+
+[extensions."dll"]
+color = "#cfb47d"
+
+[extensions."doc"]
+color = "#78beff"
+
+[extensions."docm"]
+color = "#78beff"
+
+[extensions."docx"]
+color = "#78beff"
+
+[extensions."dylib"]
+color = "#cfb47d"
+
+[extensions."edn"]
+color = "#a9c466"
+
+[extensions."epub"]
+color = "#cfb47d"
+
+[extensions."ex"]
+color = "#c7a9e0"
+
+[extensions."exe"]
+color = "#6fc0ff"
+
+[extensions."exs"]
+color = "#c7a9e0"
+
+[extensions."f"]
+color = "#d99fe4"
+
+[extensions."f03"]
+color = "#d99fe4"
+
+[extensions."f08"]
+color = "#d99fe4"
+
+[extensions."f90"]
+color = "#d99fe4"
+
+[extensions."f95"]
+color = "#d99fe4"
+
+[extensions."fish"]
+color = "#bebfb1"
+
+[extensions."for"]
+color = "#d99fe4"
+
+[extensions."fpp"]
+color = "#d99fe4"
+
+[extensions."go"]
+color = "#52cdcf"
+
+[extensions."gradle"]
+color = "#9dc776"
+
+[extensions."groovy"]
+color = "#9dc776"
+
+[extensions."gvy"]
+color = "#9dc776"
+
+[extensions."h"]
+color = "#63c2fb"
+
+[extensions."hash"]
+color = "#6dc6e0"
+
+[extensions."hcl"]
+color = "#d49ef3"
+
+[extensions."hpp"]
+color = "#76bffb"
+
+[extensions."hs"]
+color = "#d49ef3"
+
+[extensions."htm"]
+color = "#f0a556"
+
+[extensions."html"]
+color = "#f0a556"
+
+[extensions."ico"]
+color = "#5fc6ef"
+
+[extensions."ipynb"]
+color = "#dfaf50"
+
+[extensions."iso"]
+color = "#bebfb1"
+
+[extensions."jar"]
+color = "#f5a15f"
+
+[extensions."java"]
+color = "#f5a15f"
+
+[extensions."jl"]
+color = "#de9be9"
+
+[extensions."js"]
+color = "#5ac3ff"
+
+[extensions."json"]
+color = "#6fc0ff"
+
+[extensions."json5"]
+color = "#6fc0ff"
+
+[extensions."jsonc"]
+color = "#6fc0ff"
+
+[extensions."jsx"]
+color = "#66c5ea"
+
+[extensions."just"]
+color = "#dfaf50"
+
+[extensions."key"]
+color = "#c9ba4d"
+
+[extensions."keys"]
+color = "#c9ba4d"
+
+[extensions."kt"]
+color = "#e299e4"
+
+[extensions."lhs"]
+color = "#d49ef3"
+
+[extensions."lib"]
+color = "#cfb47d"
+
+[extensions."lock"]
+color = "#88cc7c"
+
+[extensions."log"]
+color = "#bebfb1"
+
+[extensions."ltx"]
+color = "#abc372"
+
+[extensions."lua"]
+color = "#6fc0ff"
+
+[extensions."markdown"]
+color = "#cfb47d"
+
+[extensions."md"]
+color = "#cfb47d"
+
+[extensions."md5"]
+color = "#a5c665"
+
+[extensions."mdown"]
+color = "#cfb47d"
+
+[extensions."mdx"]
+color = "#cfb47d"
+
+[extensions."mjs"]
+color = "#5ac3ff"
+
+[extensions."mkd"]
+color = "#cfb47d"
+
+[extensions."mobi"]
+color = "#cfb47d"
+
+[extensions."mts"]
+color = "#5ec3ff"
+
+[extensions."nix"]
+color = "#6fc0ff"
+
+[extensions."o"]
+color = "#6fc0ff"
+
+[extensions."obj"]
+color = "#6fc0ff"
+
+[extensions."odp"]
+color = "#eba950"
+
+[extensions."ods"]
+color = "#8ccb79"
+
+[extensions."odt"]
+color = "#78beff"
+
+[extensions."p12"]
+color = "#ccb858"
+
+[extensions."pages"]
+color = "#78beff"
+
+[extensions."patch"]
+color = "#dfaf50"
+
+[extensions."pdf"]
+color = "#fe9979"
+
+[extensions."pem"]
+color = "#c9b95c"
+
+[extensions."pfx"]
+color = "#ccb858"
+
+[extensions."php"]
+color = "#d49ef3"
+
+[extensions."pl"]
+color = "#6fc0ff"
+
+[extensions."pm"]
+color = "#6fc0ff"
+
+[extensions."pod"]
+color = "#6fc0ff"
+
+[extensions."pptm"]
+color = "#eba950"
+
+[extensions."pptx"]
+color = "#eba950"
+
+[extensions."ps1"]
+color = "#69c2f9"
+
+[extensions."psd1"]
+color = "#69c2f9"
+
+[extensions."psm1"]
+color = "#69c2f9"
+
+[extensions."py"]
+color = "#c9ba4d"
+
+[extensions."qmd"]
+color = "#cfb47d"
+
+[extensions."qml"]
+color = "#9bc86c"
+
+[extensions."r"]
+color = "#69c2f9"
+
+[extensions."rb"]
+color = "#fd9a75"
+
+[extensions."rpm"]
+color = "#ff977f"
+
+[extensions."rs"]
+color = "#eea654"
+
+[extensions."sbt"]
+color = "#fe9979"
+
+[extensions."sbv"]
+color = "#95b6ff"
+
+[extensions."scala"]
+color = "#fe9979"
+
+[extensions."scss"]
+color = "#e299e5"
+
+[extensions."sh"]
+color = "#bebfb1"
+
+[extensions."sha1"]
+color = "#a5c665"
+
+[extensions."sha256"]
+color = "#a5c665"
+
+[extensions."sha512"]
+color = "#a5c665"
+
+[extensions."smi"]
+color = "#95b6ff"
+
+[extensions."so"]
+color = "#cfb47d"
+
+[extensions."sql"]
+color = "#88cc7c"
+
+[extensions."srt"]
+color = "#95b6ff"
+
+[extensions."ssa"]
+color = "#95b6ff"
+
+[extensions."sty"]
+color = "#abc372"
+
+[extensions."svelte"]
+color = "#f0a556"
+
+[extensions."swift"]
+color = "#f0a556"
+
+[extensions."tex"]
+color = "#abc372"
+
+[extensions."tf"]
+color = "#d49ef3"
+
+[extensions."tfbackend"]
+color = "#d49ef3"
+
+[extensions."tfvars"]
+color = "#d49ef3"
+
+[extensions."torrent"]
+color = "#a3c666"
+
+[extensions."ts"]
+color = "#5ec3ff"
+
+[extensions."tsv"]
+color = "#8ccb79"
+
+[extensions."tsx"]
+color = "#52c7f1"
+
+[extensions."ttml"]
+color = "#95b6ff"
+
+[extensions."txt"]
+color = "#bebfb1"
+
+[extensions."vtt"]
+color = "#95b6ff"
+
+[extensions."vue"]
+color = "#88cc7c"
+
+[extensions."wasm"]
+color = "#d49ef3"
+
+[extensions."xcf"]
+color = "#f4a263"
+
+[extensions."xlsm"]
+color = "#8ccb79"
+
+[extensions."xlsx"]
+color = "#8ccb79"
+
+[extensions."xml"]
+color = "#d49ef3"
+
+[extensions."xsd"]
+color = "#d49ef3"
+
+[extensions."xsl"]
+color = "#d49ef3"
+
+[extensions."xslt"]
+color = "#d49ef3"
+
+[extensions."zest"]
+color = "#dfaf50"
+
+[extensions."zig"]
+color = "#cdb84b"
+
+[extensions."ziggy"]
+color = "#d9b249"
+
+[extensions."zsh"]
+color = "#bebfb1"
+
+[extensions."zst"]
+color = "#c7b875"
+
+[files.".dockerignore"]
+color = "#26cde7"
+
+[files.".editorconfig"]
+color = "#bebfb1"
+
+[files.".env"]
+color = "#89cc7b"
+
+[files.".gitattributes"]
+color = "#e499e2"
+
+[files.".gitignore"]
+color = "#e499e2"
+
+[files.".gitkeep"]
+color = "#e499e2"
+
+[files.".gitmodules"]
+color = "#e499e2"
+
+[files.".justfile"]
+color = "#dfaf50"
+
+[files.".node-version"]
+color = "#a5c665"
+
+[files.".npmrc"]
+color = "#fd9a75"
+
+[files.".nvmrc"]
+color = "#a5c665"
+
+[files.".prettierignore"]
+color = "#f993ba"
+
+[files.".prettierrc"]
+color = "#f993ba"
+
+[files.".python-version"]
+color = "#c9ba4d"
+
+[files.".rprofile"]
+color = "#69c2f9"
+
+[files.".terraform.lock.hcl"]
+color = "#d49ef3"
+
+[files.".yarnrc.yml"]
+color = "#5fd19c"
+
+[files."AUTHORS"]
+color = "#c7a9e0"
+
+[files."AUTHORS.md"]
+color = "#c7a9e0"
+
+[files."AUTHORS.txt"]
+color = "#c7a9e0"
+
+[files."BSDmakefile"]
+color = "#f0a556"
+
+[files."CONTRIBUTORS"]
+color = "#c7a9e0"
+
+[files."CONTRIBUTORS.md"]
+color = "#c7a9e0"
+
+[files."Cargo.lock"]
+color = "#88cc7c"
+
+[files."Dockerfile"]
+color = "#26cde7"
+
+[files."GNUmakefile"]
+color = "#f0a556"
+
+[files."Kyuafile"]
+color = "#6fc0ff"
+
+[files."Makefile"]
+color = "#f0a556"
+
+[files."PKGBUILD"]
+color = "#4dc6f9"
+
+[files."Pipfile"]
+color = "#c9ba4d"
+
+[files."Pipfile.lock"]
+color = "#88cc7c"
+
+[files."README.md"]
+color = "#cfb47d"
+
+[files."angular.json"]
+color = "#fd9976"
+
+[files."astro.config.mjs"]
+color = "#bebfb1"
+
+[files."bb.edn"]
+color = "#a9c466"
+
+[files."biome.json"]
+color = "#26cde7"
+
+[files."build.gradle"]
+color = "#9dc776"
+
+[files."build.sbt"]
+color = "#fe9979"
+
+[files."build.zig.zon"]
+color = "#d9b249"
+
+[files."bun.lock"]
+color = "#cdb84b"
+
+[files."bun.lockb"]
+color = "#cdb84b"
+
+[files."compose.yaml"]
+color = "#4fd2a8"
+
+[files."compose.yml"]
+color = "#4fd2a8"
+
+[files."containerfile"]
+color = "#60c4f7"
+
+[files."deno.json"]
+color = "#89cc7b"
+
+[files."deno.jsonc"]
+color = "#89cc7b"
+
+[files."deps.edn"]
+color = "#a9c466"
+
+[files."docker-compose.yaml"]
+color = "#4fd2a8"
+
+[files."docker-compose.yml"]
+color = "#4fd2a8"
+
+[files."eslint.config.js"]
+color = "#d49ef3"
+
+[files."eslint.config.mjs"]
+color = "#d49ef3"
+
+[files."eslint.config.ts"]
+color = "#d49ef3"
+
+[files."flake.nix"]
+color = "#5ec2ff"
+
+[files."go.mod"]
+color = "#26cde7"
+
+[files."go.sum"]
+color = "#89cc7b"
+
+[files."go.work"]
+color = "#26cde7"
+
+[files."go.work.sum"]
+color = "#89cc7b"
+
+[files."init.gradle"]
+color = "#9dc776"
+
+[files."jest.config.js"]
+color = "#cdb84b"
+
+[files."jest.config.ts"]
+color = "#cdb84b"
+
+[files."justfile"]
+color = "#cdb84b"
+
+[files."next.config.js"]
+color = "#bebfb1"
+
+[files."next.config.ts"]
+color = "#bebfb1"
+
+[files."ng-package.json"]
+color = "#fd9976"
+
+[files."nuxt.config.js"]
+color = "#88cc7c"
+
+[files."nuxt.config.ts"]
+color = "#88cc7c"
+
+[files."package-lock.json"]
+color = "#88cc7c"
+
+[files."package.json"]
+color = "#6fc0ff"
+
+[files."pnpm-lock.yaml"]
+color = "#dfaf50"
+
+[files."pnpm-workspace.yaml"]
+color = "#dfaf50"
+
+[files."poetry.lock"]
+color = "#a5c665"
+
+[files."postcss.config.cjs"]
+color = "#56d1a3"
+
+[files."postcss.config.js"]
+color = "#56d1a3"
+
+[files."prettier.config.js"]
+color = "#f993ba"
+
+[files."prettier.config.mjs"]
+color = "#f993ba"
+
+[files."prettier.config.ts"]
+color = "#f993ba"
+
+[files."project.clj"]
+color = "#a9c466"
+
+[files."requirements.txt"]
+color = "#5ec2ff"
+
+[files."settings.gradle"]
+color = "#9dc776"
+
+[files."shadow-cljs.edn"]
+color = "#a9c466"
+
+[files."svelte.config.js"]
+color = "#f0a556"
+
+[files."tailwind.config.js"]
+color = "#1bcee0"
+
+[files."tailwind.config.mjs"]
+color = "#1bcee0"
+
+[files."tailwind.config.ts"]
+color = "#1bcee0"
+
+[files."tsconfig.json"]
+color = "#d19ff5"
+
+[files."turbo.json"]
+color = "#bebfb1"
+
+[files."uv.lock"]
+color = "#88cc7c"
+
+[files."vite.config.js"]
+color = "#e499e2"
+
+[files."vite.config.mjs"]
+color = "#e499e2"
+
+[files."vite.config.mts"]
+color = "#e499e2"
+
+[files."vite.config.ts"]
+color = "#e499e2"
+
+[files."vitest.config.js"]
+color = "#a5c665"
+
+[files."vitest.config.ts"]
+color = "#a5c665"
+
+[files."yarn.lock"]
+color = "#5fd19c"

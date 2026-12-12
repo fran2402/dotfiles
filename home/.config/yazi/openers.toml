@@ -1,0 +1,4 @@
+[[openers]]
+mime = "application/pdf"
+program = "zathura"
+args = ["{file}"]

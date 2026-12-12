@@ -1,5 +1,28 @@
 # My dotfiles
-Hyprland 0.55.4
+
+Arch + Hyprland 0.57 (Lua config) with the **shade** desktop:
+
+- [shade-shell](https://github.com/fran2402/shade-shell): the Quickshell shell (bar, drawer, launcher, notifications, lock), lives in `~/.config/quickshell`
+- [shade-apps](https://github.com/fran2402/shade-apps): Qt Quick apps (pdf, editor, files, settings, video, photos, organizer)
+- this repo: hypr, kitty, nvim (NvChad), zsh (oh-my-zsh), rofi, zathura, yazi, btop, elio, clipse, Phosphor fonts
+
+## Install
+
+```sh
+git clone https://github.com/fran2402/dotfiles ~/Projects/dotfiles
+~/Projects/dotfiles/install.sh            # or --no-pkgs to skip pacman/AUR
+```
+
+It installs the packages (pacman + yay), oh-my-zsh, symlinks everything in `home/` into `$HOME`
+(anything it would replace goes to `~/.dotfiles-backup/<time>/`), clones shade-shell into
+`~/.config/quickshell` and shade-apps into `~/Projects/shade-apps` (`SHADE_APPS_DIR` to change) and builds them.
+Re-running it updates the repos and relinks.
+
+## Update this repo from the live system
+
+```sh
+./sync.sh && git diff      # copies what files.txt lists from $HOME into home/
+```
 
 ## Screenshots:
 <img width="1918" height="1198" alt="screenshot1" src="https://github.com/user-attachments/assets/2d75f72d-21a8-4c8d-bd08-c88dde8f4561" />

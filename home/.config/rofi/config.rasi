@@ -1,0 +1,296 @@
+// vim: fdm=marker
+// Style A: titled-border panes (matches yazi / kitty / nvim setup)
+
+configuration {
+  modes:               "drun,files:~/.config/rofi/scripts/rofi-files.sh,window,ssh";
+  font:                "Maple Mono NF CN SemiBold 11";
+  show-icons:          true;
+  icon-theme:          "breeze-dark";   // Papirus isn't installed; breeze has the mimetype icons
+  matching:            "fuzzy";
+  sort:                true;
+  sorting-method:      "fzf";
+  drun-display-format: "{name} [<span color='#5c6370' size='small'>{generic}</span>]";
+  display-drun:        "drun";
+  display-window:      "window";
+  display-ssh:         "ssh";
+  hover-select:        true;
+  me-select-entry:     "";
+  me-accept-entry:     "MousePrimary";
+
+  // Tab cycles modes (drun -> files -> window -> ssh). Tab/Shift+Tab are
+  // claimed by kb-row-tab and kb-element-next/prev by default; free all three.
+  kb-row-tab:          "";
+  kb-element-next:     "";
+  kb-element-prev:     "";
+  kb-mode-next:        "Control+Tab,Tab";
+  kb-mode-previous:    "Control+ISO_Left_Tab,ISO_Left_Tab";
+}
+
+// palette {{{
+// One Dark, matching the Quickshell shade; outline = hyprland active_border.
+// bg is a dark tint over Hyprland's blur so text stays legible.
+* {
+  bg:        #1b1e2499;   // One Dark #21252b family, darker, 60%: blur + black
+  bg-label:  #1b1e2400;
+  fg:        #abb2bf;
+  dim:       #5c6370;
+  mute:      #7f848e;
+  white:     #ffffff;
+  frame:     #959ba4aa;   // hyprland active_border
+  line:      #4b5263;
+  sel-bg:    #ffffff1f;   // white 12%, like the shade's "on" tiles
+  blue:      #ffffff;     // accent: white (blue -> white, like the shade)
+  red:       #e06c75;
+  green:     #98c379;
+  yellow:    #e5c07b;
+
+  background-color: transparent;
+  text-color:       @fg;
+  spacing:          0;
+  margin:           0;
+  padding:          0;
+}
+// }}}
+
+window {
+  width:            920px;
+  height:           500px;
+  anchor:           center;
+  location:         center;
+  transparency:     "real";
+  background-color: @bg;
+  border:           2px;
+  border-color:     @frame;
+  border-radius:    5px;
+  padding:          14px 18px 10px;
+}
+
+mainbox {
+  spacing:  16px;
+  children: [ toprow, apps, footer ];
+}
+
+// shared titled-border pieces {{{
+// header = [corner][label][fill]; corner+fill draw the top border at mid-label height
+search-corner, modes-corner, apps-corner {
+  expand:       false;
+  padding:      0 0 0 10px;
+  margin:       0.65em 0 0 0;
+  border:       2px 0 0 2px;
+  border-color: @line;
+  border-radius: 3px 0 0 0;
+}
+search-fill, modes-fill, apps-fill {
+  expand:       true;
+  margin:       0.65em 0 0 0;
+  border:       2px 2px 0 0;
+  border-color: @line;
+  border-radius: 0 3px 0 0;
+}
+search-head, modes-head, apps-head {
+  orientation: horizontal;
+  expand:      false;
+}
+search-body, modes-body, apps-body {
+  border:        0 2px 2px 2px;
+  border-color:  @line;
+  border-radius: 0 0 3px 3px;
+}
+// }}}
+
+// top row: search + modes {{{
+toprow {
+  orientation: horizontal;
+  expand:      false;
+  spacing:     14px;
+  children:    [ search, modes ];
+}
+
+search {
+  expand:   true;
+  children: [ search-head, search-body ];
+}
+search-head { children: [ search-corner, textbox-dot, prompt, search-fill ]; }
+textbox-dot {
+  str:        "  ";
+  expand:     false;
+  text-color: @blue;
+  font:       "Phosphor 11";
+}
+prompt {
+  padding:    0 6px 0 0;
+  text-color: @fg;
+  font:       "Maple Mono NF CN Bold 11";
+}
+search-body {
+  orientation: horizontal;
+  padding:     6px 14px 10px;
+  children:    [ textbox-dollar, entry ];
+}
+textbox-dollar {
+  str:        " ";
+  expand:     false;
+  text-color: @green;
+  font:       "Phosphor 11";
+}
+entry {
+  placeholder:       "type to filter";
+  text-color:        @fg;   // default theme uses undefined normal-foreground -> dark text
+  placeholder-color: @dim;
+  cursor:            text;
+  cursor-color:      @fg;
+  cursor-width:      8px;
+}
+
+modes {
+  expand:   false;
+  children: [ modes-head, modes-body ];
+}
+modes-head { children: [ modes-corner, textbox-modes-icon, textbox-modes, modes-fill ]; }
+textbox-modes-icon {
+  str:     "  ";
+  expand:  false;
+  font:    "Phosphor 11";
+}
+textbox-modes {
+  str:     "Modes ";
+  expand:  false;
+  font:    "Maple Mono NF CN Bold 11";
+}
+modes-body {
+  padding:  6px 6px 10px;
+  children: [ mode-switcher ];
+}
+mode-switcher {
+  orientation: horizontal;
+  spacing:     2px;
+}
+button {
+  expand:        false;
+  padding:       1px 8px;
+  text-color:    @mute;
+  border-radius: 2px;
+  cursor:        pointer;
+}
+button selected {
+  background-color: @blue;
+  text-color:       #282c34;
+}
+// }}}
+
+// applications pane {{{
+apps {
+  expand:   true;
+  children: [ apps-head, apps-body ];
+}
+apps-head { children: [ apps-corner, textbox-apps-icon, textbox-apps, apps-fill ]; }
+textbox-apps-icon {
+  str:        "  ";
+  expand:     false;
+  font:       "Phosphor 11";
+}
+textbox-apps {
+  str:        "Applications ";
+  expand:     false;
+  font:       "Maple Mono NF CN Bold 11";
+}
+apps-body {
+  padding:  6px 0 8px;
+  children: [ listview ];
+}
+
+listview {
+  border:       0;
+  columns:      1;
+  lines:        10;
+  fixed-height: true;
+  scrollbar:    true;
+  cycle:        true;
+}
+scrollbar {
+  handle-width: 2px;
+  handle-color: @line;
+  margin:       0 4px 0 0;
+}
+
+element {
+  orientation:  horizontal;
+  spacing:      10px;
+  padding:      4px 12px 4px 11px;
+  border:       0 0 0 3px;
+  border-color: transparent;
+  cursor:       pointer;
+}
+element-icon {
+  background-color: transparent;
+  size:            1.8em;
+  vertical-align:  0.5;
+  cursor:          inherit;
+}
+element-text {
+  background-color: transparent;
+  vertical-align: 0.5;
+  text-color:     inherit;
+  cursor:         inherit;
+}
+
+element normal.normal,
+element alternate.normal { background-color: transparent; text-color: @fg; }
+element normal.urgent,
+element alternate.urgent { background-color: transparent; text-color: @red; }
+element normal.active,
+element alternate.active { background-color: transparent; text-color: @blue; }
+
+element selected.normal {
+  background-color: @sel-bg;
+  border-color:     @blue;
+  text-color:       @white;
+}
+element selected.urgent {
+  background-color: @sel-bg;
+  border-color:     @red;
+  text-color:       @red;
+}
+element selected.active {
+  background-color: @sel-bg;
+  border-color:     @blue;
+  text-color:       @blue;
+}
+// }}}
+
+// footer: 3/11 + key hints {{{
+footer {
+  orientation: horizontal;
+  expand:      false;
+  children:    [ num-filtered-rows, textbox-slash, num-rows, footer-gap,
+                 textbox-k1, textbox-h1, textbox-k2, textbox-h2,
+                 textbox-k3, textbox-h3 ];
+}
+num-filtered-rows, num-rows, textbox-slash { expand: false; }
+textbox-slash { str: "/"; }
+footer-gap { expand: true; }
+
+textbox-k1, textbox-k2, textbox-k3 { expand: false; text-color: @yellow; }
+textbox-h1, textbox-h2, textbox-h3 { expand: false; text-color: @mute; }
+textbox-k1 {
+  str:  " ";
+  font: "Phosphor 11";
+}
+textbox-h1 { str: "launch   "; }
+textbox-k2 {
+  str:  " ";
+  font: "Phosphor 11";
+}
+textbox-h2 { str: "mode   "; }
+textbox-k3 {
+  str:  " ";
+  font: "Phosphor 11";
+}
+textbox-h3 { str: "close"; }
+// }}}
+
+// window-mode / message fallbacks {{{
+message, textbox {
+  text-color: @fg;
+}
+// }}}

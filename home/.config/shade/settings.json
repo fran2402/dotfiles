@@ -1,0 +1,81 @@
+{
+    "bar.layout": {
+        "bottom": {
+            "end": [
+                "tray",
+                "tools",
+                "cpu",
+                "temp",
+                "memory",
+                "disk",
+                "power",
+                "updates"
+            ],
+            "start": [
+                "media"
+            ]
+        },
+        "hidden": [
+        ],
+        "side": {
+            "end": [
+                "lock",
+                "restart",
+                "shutdown"
+            ],
+            "start": [
+                "workspaces"
+            ]
+        },
+        "top": {
+            "end": [
+                "volume",
+                "wifi",
+                "battery",
+                "clock"
+            ],
+            "start": [
+                "window"
+            ]
+        }
+    },
+    "bar.modules": [
+        "battery",
+        "clock",
+        "wifi",
+        "cpu",
+        "power",
+        "temp",
+        "volume",
+        "disk",
+        "media",
+        "memory"
+    ],
+    "bar.seconds": false,
+    "colors.source": "wallpaper",
+    "colors.style": "tonal",
+    "cursor.size": 20,
+    "cursor.theme": "Bibata-Modern-Glass",
+    "glass.blur": 6,
+    "glass.border": 2,
+    "glass.borderColor": "default",
+    "glass.brightness": 0.8,
+    "glass.reveal": true,
+    "glass.rounding": 5,
+    "glass.solid": false,
+    "idle.dim": 60,
+    "idle.dimOnly": false,
+    "idle.show": true,
+    "idle.suspend": 0,
+    "idle.timeout": 600,
+    "lock.after": -1,
+    "lock.clock": "large",
+    "lock.glance": true,
+    "lock.lid": false,
+    "lock.media": true,
+    "lock.notifications": "count",
+    "motion": "fast",
+    "night.schedule": "manual",
+    "notify.dnd": false,
+    "workspaces.count": 1
+}

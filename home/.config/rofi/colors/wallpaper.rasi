@@ -1,0 +1,9 @@
+/* Generated from the wallpaper by ~/.config/quickshell/shade/scripts/apptheme.py */
+* {
+    background:     #161710cc;
+    background-alt: #00000000;
+    foreground:     #dedfd4ff;
+    selected:       #b9be7155;
+    active:         #b9be71ff;
+    urgent:         #fd9976ff;
+}

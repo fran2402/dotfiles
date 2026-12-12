@@ -1,0 +1,37 @@
+-- shade-settings.lua: written by the shade Settings app from shade-settings.conf (edit that one:
+-- this file is rewritten on every change). hyprland.lua loads it last.
+
+local function try(f)
+    local ok, err = pcall(f)
+    if not ok then print("shade-settings.lua: " .. tostring(err)) end
+end
+
+try(function() hl.curve("shade", { type = "bezier", points = { { 0, 0.75 }, { 0.15, 1 } } }) end)
+try(function() hl.config({ ["decoration.blur.size"] = 6 }) end)
+try(function() hl.config({ ["decoration.blur.brightness"] = 0.80 }) end)
+try(function() hl.config({ ["general.border_size"] = 2 }) end)
+try(function() hl.config({ ["decoration.rounding"] = 5 }) end)
+try(function() hl.config({ ["animations.enabled"] = true }) end)
+try(function() hl.animation({ leaf = "global", enabled = true, speed = 3, bezier = "shade" }) end)
+try(function() hl.animation({ leaf = "windows", enabled = true, speed = 3, bezier = "shade", style = "popin 80%" }) end)
+try(function() hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "shade", style = "popin 80%" }) end)
+try(function() hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "shade" }) end)
+try(function() hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "shade" }) end)
+try(function() hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "shade", style = "fade" }) end)
+try(function() hl.animation({ leaf = "layers", enabled = true, speed = 2, bezier = "shade", style = "fade" }) end)
+try(function() hl.animation({ leaf = "layersOut", enabled = true, speed = 2, bezier = "shade", style = "fade" }) end)
+try(function() hl.monitor({ output = "eDP-1", mode = "1920x1200@60.01", position = "0x251", scale = 1 }) end)
+try(function() hl.monitor({ output = "DP-1", mode = "2560x1440@99.95", position = "1920x0", scale = 1 }) end)
+try(function() hl.config({ ["general.gaps_in"] = 4 }) end)
+try(function() hl.config({ ["general.gaps_out"] = 23 }) end)
+try(function() hl.config({ ["decoration.dim_inactive"] = false }) end)
+try(function() hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" }) end)
+try(function() hl.env("XCURSOR_THEME", "Bibata-Modern-Glass") end)
+try(function() hl.env("XCURSOR_SIZE", "20") end)
+try(function() hl.env("HYPRCURSOR_SIZE", "20") end)
+try(function() hl.config({ ["general.layout"] = "dwindle" }) end)
+try(function() hl.config({ ["decoration.blur.enabled"] = true }) end)
+try(function() hl.config({ ["input.follow_mouse"] = 1 }) end)
+try(function() hl.config({ ["cursor.hide_on_key_press"] = false }) end)
+try(function() hl.config({ ["input.repeat_delay"] = 575 }) end)
+try(function() hl.config({ ["input.repeat_rate"] = 19 }) end)

@@ -1,0 +1,43 @@
+[opener]
+
+edit = [
+	{ run = 'nvim "$@"', block = true, for = "unix" },
+  ]
+
+zathura = [
+  { run = 'zathura "$@"', orphan = true, for = "unix", desc = "Zathura" },
+]
+
+nvim = [
+  { run = 'nvim "$@"', block = true, for = "unix", desc = "Neovim" },
+]
+
+play = [
+  { run = 'mpv "$@"', orphan = true, for = "unix", desc = "mpv" },
+]
+
+open = [
+  { run = 'xdg-open "$@"', orphan = true, for = "unix", desc = "System default" },
+]
+
+[open]
+rules = [
+  # PDFs
+  { name = "*.pdf", use = "zathura" },
+
+  # Text/code files → nvim
+  { mime = "text/*", use = "nvim" },
+  { name = "*.py", use = "nvim" },
+  { name = "*.json", use = "nvim" },
+  { name = "*.toml", use = "nvim" },
+  { name = "*.yaml", use = "nvim" },
+  { name = "*.yml", use = "nvim" },
+  { name = "*.sh", use = "nvim" },
+
+  # Videos → mpv
+  { mime = "video/*", use = "play" },
+
+  # Everything else → fallback
+  { name = "*", use = "open" },
+]
+

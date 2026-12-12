@@ -1,0 +1,22 @@
+# Paths (relative to $HOME) that sync.sh copies into home/. A directory is copied whole,
+# minus the junk excluded in sync.sh. install.sh links every file under home/.
+.zshrc
+.p10k.zsh
+.mount_nextcloud.sh
+.config/hypr
+.config/kitty
+.config/nvim
+.config/zathura
+.config/elio
+.config/yazi
+.config/btop
+.config/rofi
+.config/fontconfig
+.config/clipse/config.json
+.config/clipse/custom_theme.json
+.config/shade/settings.json
+.config/shade/shade-apps.conf
+.local/share/fonts/phosphor
+.local/share/fonts/duotone
+.oh-my-zsh/themes/stimac.zsh-theme
+.oh-my-zsh/themes/material-syntax-highlighter.zsh

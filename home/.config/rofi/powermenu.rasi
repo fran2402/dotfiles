@@ -1,0 +1,26 @@
+// vim: fdm=marker
+
+configuration {
+  modes: "window,drun,run,ssh";
+  font: "JetBrainsMono NF 16";
+  drun-display-format: "{name}";
+}
+
+window {
+  fullscreen: false;      // Disable fullscreen for box mode
+  width: 15%;             // Adjust width of the box
+  height: 30%;            // Adjust height of the box
+  border-radius: 5px;    // Add rounded corners
+  anchor: center;         // Center the box on the screen
+  transparency: "on";
+  background-color: #00000083; // Semi-transparent background for the box
+  border: 2px;
+  border-color: #ccccccaa;
+  padding: 15px;          // Padding inside the box
+  text-color: #ffffff;    // Set text color to white
+  text-background: transparent; // Ensure text background is transparent
+}
+
+
+
+
