@@ -313,6 +313,8 @@ hl.bind("Print",         hl.dsp.exec_cmd("qs -c shade ipc call shot region"))   
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("qs -c shade ipc call shot window"))
 hl.bind("CTRL + Print",  hl.dsp.exec_cmd("qs -c shade ipc call shot full"))     -- focused output straight to the clipboard
 hl.bind(mainMod .. " + ALT + R", hl.dsp.exec_cmd("qs -c shade ipc call shot record")) -- record a region (wf-recorder); again stops. SUPER+SHIFT+R stays restart
+hl.bind(mainMod .. " + R",         hl.dsp.exec_cmd("qs -c shade ipc call widgets toggle"))   -- widget tray + desk edit mode (shade/DeskTray.qml)
+hl.bind(mainMod .. " + ALT + K",   hl.dsp.exec_cmd("qs -c shade ipc call osk toggle"))       -- on-screen keyboard (shade/Osk.qml)
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("qs -c shade ipc call twofa toggle"))    -- 2FA codes (quickshell/shade/TwoFa.qml)
 hl.bind(mainMod .. " + semicolon", hl.dsp.exec_cmd("qs -c shade ipc call picker emoji"))    -- emoji & Phosphor picker (Picker.qml); SUPER+. moves columns
 hl.bind(mainMod .. " + SHIFT + semicolon", hl.dsp.exec_cmd("qs -c shade ipc call picker icons"))
@@ -333,6 +335,10 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 -- Move/resize with mouse
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- Window gestures: hold a window to move it, double tap its top-right corner to close it, its
+-- top-left corner to fullscreen it (gestures.lua). The edge swipes are the shell's.
+dofile(os.getenv("HOME") .. "/.config/hypr/gestures.lua")
 
 -- Scrolling layout: `layoutmsg` is now hl.dsp.layout(message)
 hl.bind(mainMod .. " + period",         hl.dsp.layout("move +col"))

@@ -2,6 +2,7 @@
     "bar.layout": {
         "bottom": {
             "end": [
+                "keyboard",
                 "tray",
                 "tools",
                 "cpu",
@@ -15,8 +16,7 @@
                 "media"
             ]
         },
-        "hidden": [
-        ],
+        "hidden": [],
         "side": {
             "end": [
                 "lock",
