@@ -26,21 +26,21 @@ backup() {   # move $1 (a real file/dir, not one of our links) out of the way
 
 PACMAN_PKGS=(
     # compositor and session
-    hyprland hyprlock hyprsunset xdg-desktop-portal-hyprland polkit-gnome qt6-wayland qt6ct
+    hyprland hyprlock hyprsunset xdg-desktop-portal-hyprland polkit qt6-wayland qt6ct
     pipewire pipewire-pulse pipewire-alsa wireplumber networkmanager bluez bluez-utils
     brightnessctl power-profiles-daemon playerctl grim slurp wl-clipboard davfs2
     # shell (quickshell) and its scripts
     quickshell python python-yaml python-pillow python-cryptography python-dateutil
-    python-gobject python-fonttools python-sympy python-numpy pacman-contrib
+    python-gobject python-dbus python-fonttools python-sympy python-numpy pacman-contrib
     # apps and terminal
-    kitty neovim zsh fzf zoxide thefuck rofi btop yazi
-    zathura zathura-pdf-mupdf zathura-cb zathura-djvu zathura-ps
+    kitty neovim zsh fzf zoxide thefuck eza bat fd rofi btop yazi sudo-rs
     # shade-apps build + runtime (see shade-apps/README.md)
-    git cmake qt6-base qt6-declarative libmupdf ripgrep libarchive ffmpeg mpv perl-image-exiftool
+    git cmake rust qt6-base qt6-declarative qt6-webengine qt6-positioning libmupdf ripgrep libarchive
+    7zip udisks2 gvfs tesseract tesseract-data-eng ffmpeg mpv perl-image-exiftool libcups handbrake-cli
     # fonts (JetBrains Mono Nerd: the boot splash's log font)
     noto-fonts noto-fonts-emoji ttf-jetbrains-mono-nerd
 )
-AUR_PKGS=(maplemono-ttf clipse elio bibata-cursor-theme-bin)
+AUR_PKGS=(maplemono-ttf clipse bibata-cursor-theme-bin)
 
 install_pkgs() {
     say "packages"
@@ -98,7 +98,7 @@ install_shade() {
     clone_or_pull shade-shell "$HOME/.config/quickshell"
     say "shade apps -> $SHADE_APPS_DIR"
     clone_or_pull shade-apps "$SHADE_APPS_DIR"
-    "$SHADE_APPS_DIR/install.sh"
+    "$SHADE_APPS_DIR/install.sh" --all
 }
 
 install_bootsplash() {

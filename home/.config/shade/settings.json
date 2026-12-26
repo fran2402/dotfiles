@@ -1,8 +1,11 @@
 {
+    "ai.enabled": true,
+    "ai.f.edit.ghost": false,
+    "ai.index.pictures": true,
+    "bar.dateFormat": "ddd, MMM dd",
     "bar.layout": {
         "bottom": {
             "end": [
-                "keyboard",
                 "tray",
                 "tools",
                 "cpu",
@@ -16,7 +19,9 @@
                 "media"
             ]
         },
-        "hidden": [],
+        "hidden": [
+            "keyboard"
+        ],
         "side": {
             "end": [
                 "lock",
@@ -29,8 +34,10 @@
         },
         "top": {
             "end": [
+                "ai",
                 "volume",
                 "wifi",
+                "bluetooth",
                 "battery",
                 "clock"
             ],
@@ -52,30 +59,53 @@
         "memory"
     ],
     "bar.seconds": false,
+    "bar.workspaces": "numbers",
+    "colors.chroma": 0.8,
+    "colors.lightness": 0,
+    "colors.secondaryTurn": 0,
     "colors.source": "wallpaper",
     "colors.style": "tonal",
+    "colors.tertiaryTurn": 0,
     "cursor.size": 20,
     "cursor.theme": "Bibata-Modern-Glass",
-    "glass.blur": 6,
+    "glass.blur": 16,
     "glass.border": 2,
-    "glass.borderColor": "default",
-    "glass.brightness": 0.8,
-    "glass.reveal": true,
-    "glass.rounding": 5,
+    "glass.borderAngle": 30,
+    "glass.borderColor": "muted",
+    "glass.borderColor2": "",
+    "glass.brightness": 0.5,
+    "glass.edgeStyle": "solid",
+    "glass.revealReach": 130,
+    "glass.rounding": 7,
+    "glass.shadowActiveOnly": false,
     "glass.solid": false,
-    "idle.dim": 60,
+    "glass.spin": false,
+    "glass.tint": "#21252b05",
+    "idle.dim": 510,
+    "idle.dimLevel": 18,
     "idle.dimOnly": false,
-    "idle.show": true,
-    "idle.suspend": 0,
-    "idle.timeout": 600,
-    "lock.after": -1,
+    "idle.show": false,
+    "idle.shows.media": true,
+    "idle.shows.notifs": true,
+    "idle.shows.word": true,
+    "idle.sleepOn": false,
+    "idle.suspend": 1200,
+    "idle.timeout": 750,
+    "lock.after": 0,
+    "lock.auto": false,
+    "lock.blur": 29,
     "lock.clock": "large",
+    "lock.dim": 36,
+    "lock.fingerprint": false,
     "lock.glance": true,
     "lock.lid": false,
     "lock.media": true,
     "lock.notifications": "count",
+    "lock.picture": "same",
     "motion": "fast",
     "night.schedule": "manual",
     "notify.dnd": false,
+    "notify.position": "bottom-right",
+    "notify.seconds": 7,
     "workspaces.count": 1
 }

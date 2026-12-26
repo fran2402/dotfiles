@@ -20,7 +20,7 @@ export PATH="$HOME/.local/bin:$PATH"
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 source "$HOME/.oh-my-zsh/themes/material-syntax-highlighter.zsh"
 #ZSH_THEME="powerlevel10k/powerlevel10k"
-ZSH_THEME="stimac"
+ZSH_THEME="shade"  # was "stimac" (still in $ZSH/themes)
 
 POWERLEVEL9K_MODE="nerdfont-complete"
 
@@ -169,7 +169,7 @@ alias cd="z"
 alias vi="nvim"
 alias vim="nvim"
 alias cat="bat"
-alias ls="eza"
+# ls: a function in the shade theme (bare ls → listing with git marks, ls with arguments → eza)
 alias sudo="sudo-rs"
 # alias zathura="sioyek"
 
@@ -215,6 +215,9 @@ _late_init() {
     source $ZSH/plugins/git/git.plugin.zsh          # the git aliases (gst, gco, …); the prompt doesn't need them
     source $ZSH/custom/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
     eval "$(fzf --zsh)"
+    bindkey '^T' shade-jump              # shade's jump; fzf's file picker moves to alt-t
+    bindkey '^[t' fzf-file-widget
+    bindkey '^I' shade-tab                # tab on an empty line after a typo takes the did-you-mean fix
     local mamba
     if mamba="$("$MAMBA_EXE" shell hook --shell zsh --root-prefix "$MAMBA_ROOT_PREFIX" 2>/dev/null)"; then
         eval "$mamba"

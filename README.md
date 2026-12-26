@@ -3,8 +3,8 @@
 Arch + Hyprland 0.57 (Lua config) with the **shade** desktop:
 
 - [shade-shell](https://github.com/fran2402/shade-shell): the Quickshell shell (bar, drawer, launcher, notifications, lock), lives in `~/.config/quickshell`
-- [shade-apps](https://github.com/fran2402/shade-apps): Qt Quick apps (pdf, editor, files, settings, video, photos, organizer)
-- this repo: hypr, kitty, nvim (NvChad), zsh (oh-my-zsh), rofi, zathura, yazi, btop, elio, clipse, Phosphor fonts,
+- [shade-apps](https://github.com/fran2402/shade-apps): Qt Quick apps (Files, PDF Viewer, Text Editor, Writer, Sheets, Slides, Photos, Develop, Studio, Video Player, Video Editor, Audio, Encoder, Organizer, Weather, Printers, Settings)
+- this repo: hypr, kitty, nvim (NvChad), zsh (oh-my-zsh), rofi, yazi, btop, clipse, Phosphor fonts,
   and the `arch-wall` Plymouth boot splash (`~/.config/bootsplash`, see its README)
 
 ## Install

@@ -82,9 +82,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpm reload")
     hl.exec_cmd("hyprpm enable hyprtasking")
 
-    hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
     hl.exec_cmd("clipse -listen") -- clipboard listener
-    hl.exec_cmd("qs -c shade") -- the bars + quick settings / today / notifications shade (design J)
+    hl.exec_cmd("qs -c shade") -- the bars, the polkit agent (Auth.qml) + quick settings / today / notifications shade (design J)
     -- (the SUPER+L terminal is started hidden by shade itself: TermPopup prewarm)
 
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Glass 19")
@@ -336,7 +335,7 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Window gestures: hold a window to move it, double tap its top-right corner to close it, its
+-- Window gestures: double tap a window's top-right corner to close it, its
 -- top-left corner to fullscreen it (gestures.lua). The edge swipes are the shell's.
 dofile(os.getenv("HOME") .. "/.config/hypr/gestures.lua")
 
@@ -505,12 +504,29 @@ hl.layer_rule({ name = "rofi-blur", match = { namespace = "^rofi$" }, blur = tru
 -- Same glass for the Quickshell shade, its notification pop-ups and the bar popovers
 -- (namespaces shade, shade-toast, shade-pop). The match is a full-string regex, hence the .*
 hl.layer_rule({ name = "shade-blur", match = { namespace = "^shade.*$" }, blur = true, ignore_alpha = 0 })
+-- the desk widgets draw their own, baked glass (shade/DeskGlass.qml): with blur here, the full-screen fade
+-- of SUPER+R made the whole screen snap blurred and back
+hl.layer_rule({ name = "shade-desk-noblur", match = { namespace = "^shade-desk$" }, blur = false })
+-- the bar band blurs the wallpaper only (xray), never the windows beside it: without this a white
+-- window bled into the band (a light bar next to a light window, a dark one elsewhere)
+hl.layer_rule({ name = "shade-band-xray", match = { namespace = "^shade-band$" }, xray = true })
 -- The idle screen's background (quickshell/shade/Idle.qml, neo in a kitty panel on the top
 -- layer) frosts the wallpaper, not the windows under it, like the desk widgets.
 hl.layer_rule({ name = "shade-idle-xray", match = { namespace = "^shade-idle-neo$" }, xray = true })
--- Pop-ups (shade, shade-pop, -search, -switcher, -clip, -osd) are faded in/out by the `layers`
--- animation above, blur and all; the desktop widgets and toasts don't animate.
-hl.layer_rule({ name = "shade-noanim", match = { namespace = "^shade-(toast|desk)$" }, no_anim = true })
+-- Pop-ups (shade-search, -switcher, -clip, -osd) are faded in/out by the `layers`
+-- animation above, blur and all; the desktop widgets, toasts and the keyboard (Osk.qml fades
+-- itself, and re-maps to stay on top) don't animate.
+hl.layer_rule({ name = "shade-noanim", match = { namespace = "^shade-(toast|desk|osk)$" }, no_anim = true })
+-- the volume / brightness pop-up, the power and password dialogs and the workspace switcher also pop: from 88 % up, and
+-- back down, on top of that fade (what's inside them moves by itself: shade/Timeline.qml)
+hl.layer_rule({ name = "shade-pop-anim", match = { namespace = "^shade-(osd|confirm|auth|switcher)$" }, animation = "popin 88%" })
+-- Frame pop-ups (shade/EdgePopup.qml: the shade, bar popovers, tools, desk tray, terminals) grow
+-- out of the frame line and fold back into it themselves; a fade on top left a ghost of their
+-- last frame (and a doubled outline) on close. Keep in step with the EdgePopup namespaces.
+hl.layer_rule({ name = "shade-edge-noanim", match = { namespace = "^shade-edge.*$" }, no_anim = true })
+-- their glass is the bar band's (FrameBand draws it in the popup's shape): no blur of their own,
+-- or their translucent cards would get a second, lighter blur
+hl.layer_rule({ name = "shade-edge-noblur", match = { namespace = "^shade-edge.*$" }, blur = false })
 -- the capture overlay draws its own frozen frame: no blur, no fade
 hl.layer_rule({ name = "hypr-shot-noanim", match = { namespace = "^hypr-shot$" }, no_anim = true })
 
@@ -610,7 +626,7 @@ if hl.plugin.darkwindow ~= nil then
 
     hl.window_rule({
         name  = "darkwindow-pdf",
-        match = { title = "(.*pdf.*)" },
+        match = { title = "(.*pdf.*|.*PDF Viewer.*)" },
         ["darkwindow:shade"] = "chromakey bkg=[0.01 0.01 0.01] similarity=0.02 amount=0 targetOpacity=0",
         --opacity = "0.999 override",
     })
@@ -641,5 +657,19 @@ end
 -- settings from the shade Settings app; keep this last so its values win
 pcall(dofile, os.getenv("HOME") .. "/.config/hypr/shade-settings.lua")
 
+
+-- >>> shade-print
+-- every app's print dialog is shade-print (Printers -> Apps writes this block)
+hl.env("GTK_USE_PORTAL", "1")      -- GTK 3 asks the portal for its print dialog (and its file dialogs)
+hl.window_rule({
+    name  = "shade-print-dialog",
+    match = { class = "^shade-print-dialog$" },
+
+    float = true,
+    size  = "1040 720",
+    move  = "(monitor_w / 2 - window_w / 2) (monitor_h / 2 - window_h / 2)",
+})
+-- <<< shade-print
+
 -- Added by hyprmoncfg: its generated monitor rules load last, so nothing before this can override the applied layout.
-do local path = os.getenv("HOME") .. "/.config/hypr/hyprmoncfg-monitors.lua"; local file = io.open(path, "r"); if file then file:close(); dofile(path) end end
+do local path = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/hypr/hyprmoncfg-monitors.lua"; local file = io.open(path, "r"); if file then file:close(); dofile(path) end end

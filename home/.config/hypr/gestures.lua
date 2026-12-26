@@ -1,7 +1,6 @@
 -- Window gestures (dofile'd from hyprland.lua; scripts/install-gestures.sh links it to ~/.config/hypr).
 -- Made for the touchpad (pointer binds: a touchscreen's touches are not clicks). Hyprland's mouse
 -- binds can't be limited to one device, so a mouse does them too.
---   press and hold on a window, then move: the window comes with you (lift to drop it)
 --   double tap in a window's top-right corner: close it
 --   double tap in its top-left corner: fullscreen (the same again: back)
 -- Clicks still reach the app (the binds don't consume them). The swipes in from the touchpad's
@@ -14,10 +13,6 @@ local SLOP = 16                 -- the most the pointer may move between them, p
 local binds = {}
 if _G.shade_gestures then for _, b in ipairs(_G.shade_gestures) do pcall(b.remove, b) end end   -- loaded again: no doubles
 _G.shade_gestures = binds
-
--- hold, then move: Hyprland's own window drag, once the press has been held (a quick press or drag
--- stays the app's: clicks, selecting text)
-binds[#binds + 1] = hl.bind("mouse:272", hl.dsp.window.drag(), { mouse = true, long_press = true })
 
 -- over one of the shell's popups (top and overlay layers): not a window's corner
 local function overLayer(c)

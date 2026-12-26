@@ -1,0 +1,181 @@
+#!/usr/bin/env zsh
+# shade jump: list, preview and open for the ctrl-t jump (see keys.zsh).
+#   jump list        the tree under the root in $SHADE_JUMP_STATE, then frecent places, then other repos
+#   jump up          move that root one level up, then list
+#   jump preview P   what P is: size, git state, a peek inside
+#   jump open P      open P (a file: its folder) in the file manager
+# Lines are  path <TAB> display <TAB> note ; fzf shows and searches the display.
+
+emulate -R zsh
+setopt extended_glob
+zmodload -F zsh/stat b:zstat
+
+R=$'\e[0m'
+c() { REPLY=$'\e[38;5;'$1'm' }
+c 8;  D=$REPLY
+c 5;  DIR=$REPLY
+c 7;  FILE=$REPLY
+c 11; HERE=$REPLY
+c 3;  CHG=$REPLY
+c 1;  NEW=$REPLY
+
+typeset -A markc=(M 3 A 5 '?' 13 D 1 U 1)
+
+list() {
+  local root=$(<$SHADE_JUMP_STATE) here=${SHADE_JUMP_HERE:-$PWD}
+  local top=$(git -C $root rev-parse --show-toplevel 2>/dev/null)
+  local -a paths
+  typeset -A mark newc chgc kids isdir seen
+  local p line x
+
+  if [[ -n $top ]]; then
+    local prefix=$(git -C $root rev-parse --show-prefix 2>/dev/null)
+    paths=(${(f)"$(git -C $root ls-files -co --exclude-standard 2>/dev/null)"})
+    for line in ${(f)"$(git -C $top status --porcelain=v1 -uall --no-renames 2>/dev/null)"}; do
+      p=${line[4,-1]}
+      [[ $p == $prefix* ]] || continue
+      p=${p#$prefix} x=${line[1,2]}
+      case $x in
+        ('??') mark[$p]='?' ;;
+        (U?|?U|AA|DD) mark[$p]=U ;;
+        (A?) mark[$p]=A ;;
+        (?D|D?) mark[$p]=D ;;
+        (*) mark[$p]=M ;;
+      esac
+    done
+  else
+    paths=(${(f)"$(cd -q -- $root && fd --hidden --exclude .git --max-depth 4 --type f --max-results 3000 . 2>/dev/null)"})
+  fi
+  (( $#paths > 3000 )) && paths=($paths[1,3000])
+
+  # dirs: how many new / changed files below
+  local -a parts
+  local -i i k
+  for p x in ${(kv)mark}; do
+    parts=(${(s:/:)p})
+    for (( i = 1; i < $#parts; i++ )); do
+      if [[ $x == (A|\?) ]]; then (( newc[${(j:/:)parts[1,i]}]++ )); else (( chgc[${(j:/:)parts[1,i]}]++ )); fi
+    done
+  done
+
+  # tree, three levels deep
+  local node parent
+  for p in $paths; do
+    parts=(${(s:/:)p})
+    k=$(( $#parts < 4 ? $#parts : 4 ))
+    parent=.
+    for (( i = 1; i <= k; i++ )); do
+      node=${(j:/:)parts[1,i]}
+      (( i < $#parts )) && isdir[$node]=1
+      if (( ! ${+seen[$node]} )); then
+        seen[$node]=1
+        kids[$parent]+="$node"$'\n'
+      fi
+      parent=$node
+    done
+  done
+
+  local name=${root:t}
+  [[ -n $top ]] && name=${top:t}${${root#$top}:+${root#$top}}
+  print -r -- "$root"$'\t'"${D}here   $R${HERE}${name}/$R"$'\t'
+  typeset -gi count=0
+  emit() {   # $1 node, $2 prefix
+    local -a ch=(${(f)kids[$1]}) ds fs
+    local n
+    for n in $ch; do if (( ${+isdir[$n]} )); then ds+=($n); else fs+=($n); fi; done
+    ch=(${(o)ds} ${(o)fs})
+    local -i j last
+    local conn more disp note abs
+    for (( j = 1; j <= $#ch; j++ )); do
+      (( count++ > 400 )) && return
+      n=$ch[j] last=$(( j == $#ch ))
+      conn=${${last:#1}:+├}${${last:#0}:+└}
+      abs=$root/$n
+      note=
+      if (( ${+isdir[$n]} )); then
+        disp="${D}       $2$conn $R$DIR${n:t}/$R"
+        [[ $abs == $here ]] && disp+="  $HERE← you are here$R"
+        (( newc[$n] )) && note+="$NEW$newc[$n] new$R"
+        (( chgc[$n] )) && note+="${note:+ }$CHG$chgc[$n] changed$R"
+      else
+        disp="${D}       $2$conn $R$FILE${n:t}$R"
+        [[ -n $mark[$n] ]] && note=$'\e[38;5;'$markc[$mark[$n]]'m'$mark[$n]$R
+      fi
+      print -r -- "$abs"$'\t'"$disp"$'\t'"$note"
+      (( ${+isdir[$n]} )) && emit $n "$2${${last:#1}:+│ }${${last:#0}:+  }"
+    done
+  }
+  emit . ''
+
+  # frecent places
+  local -a recent=(${(f)"$(zoxide query -l 2>/dev/null)"})
+  recent=(${recent:#$root} )
+  recent=(${recent:#$here})
+  local -i r=0
+  local tag
+  for p in $recent; do
+    [[ -d $p ]] || continue
+    (( ++r > 8 )) && break
+    tag='       '; (( r == 1 )) && tag='recent '
+    print -r -- "$p"$'\t'"$D$tag$R"$'\e[48;5;8m\e[38;5;15m'" $r $R  ${FILE}${(D)p}$R"$'\t'
+  done
+
+  # other repos
+  local -a repos=(~/Projects/*/.git(N:h) ~/.config/*/.git(N:h))
+  repos=(${repos:#$top})
+  r=0
+  local head
+  for p in $repos; do
+    head=$(<$p/.git/HEAD 2>/dev/null)
+    tag='       '; (( ++r == 1 )) && tag='repos  '
+    print -r -- "$p"$'\t'"$D$tag$R$DIR"$'\ue24a'"  ${(r:20:)${p:t}}$R"$'\t'"$D${head#ref: refs/heads/}$R"
+  done
+}
+
+preview() {
+  local p=$1
+  if [[ -d $p ]]; then
+    local top=$(git -C $p rev-parse --show-toplevel 2>/dev/null)
+    local -a files
+    if [[ -n $top ]]; then files=(${(f)"$(git -C $p ls-files -co --exclude-standard 2>/dev/null)"})
+    else files=(${(f)"$(cd -q -- $p && fd --hidden --exclude .git --type f --max-results 5000 . 2>/dev/null)"})
+    fi
+    local size=$(du -sh --apparent-size -- $p 2>/dev/null); size=${size%%[[:space:]]*}
+    [[ $size == <-> ]] && size+=' B'
+    local nf="$#files files"; (( $#files == 1 )) && nf='1 file'
+    typeset -A ext; local f e best= ; local -i bn=0
+    for f in $files[1,2000]; do e=${f:e}; [[ -n $e ]] && (( ext[$e]++ )); done
+    for e in ${(k)ext}; do (( ext[$e] > bn )) && { bn=$ext[$e]; best=$e }; done
+    typeset -A langs=(py python js javascript ts typescript qml qml rs rust go go c c cpp c++ h c kt kotlin java java
+                      lua lua sh shell zsh shell tex latex typ typst md markdown html html css css json json)
+    print -r -- "${FILE}$nf · $size${best:+ · ${langs[$best]:-$best}}$R"
+    if [[ -n $top ]]; then
+      local -a st=(${(f)"$(git -C $p status --porcelain=v1 -uall -- . 2>/dev/null)"})
+      local when=$(git -C $p log -1 --format=%cr -- . 2>/dev/null)
+      print -r -- "$CHG"$'\ue278'"  $R${FILE}$#st modified${when:+ · last change $when}$R"
+      local last=$(git -C $p log -1 --format='%h  %s' -- . 2>/dev/null)
+      [[ -n $last ]] && print -r -- "$D$last$R"
+      print
+      local first=${${st[1]:-}[4,-1]}
+      if [[ -n $first && -f $top/$first ]]; then
+        print -r -- $'\e[38;5;15m'"${first:t}$R   $CHG${${st[1][1,2]}// /}$R"
+        bat --color=always --style=numbers --line-range=:40 -- $top/$first 2>/dev/null || head -40 -- $top/$first
+        return
+      fi
+    else
+      print
+    fi
+    ( cd -q -- $p && eza --tree --level=2 --color=always --group-directories-first 2>/dev/null | tail -n +2 | head -40 )
+  else
+    print -r -- $'\e[38;5;15m'"${p:t}$R  $D${(D)p:h}$R"
+    print
+    bat --color=always --style=numbers --line-range=:80 -- $p 2>/dev/null || head -80 -- $p
+  fi
+}
+
+case $1 in
+  (list)    list ;;
+  (up)      r=$(<$SHADE_JUMP_STATE); print -r -- ${r:h} >| $SHADE_JUMP_STATE; list ;;
+  (preview) preview $2 ;;
+  (open)    d=$2; [[ -d $d ]] || d=${d:h}; setsid -f xdg-open $d >/dev/null 2>&1 ;;
+esac

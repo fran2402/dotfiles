@@ -6,8 +6,6 @@
 .config/hypr
 .config/kitty
 .config/nvim
-.config/zathura
-.config/elio
 .config/yazi
 .config/btop
 .config/rofi
@@ -19,5 +17,7 @@
 .config/bootsplash
 .local/share/fonts/phosphor
 .local/share/fonts/duotone
+.oh-my-zsh/custom/themes/shade.zsh-theme
+.oh-my-zsh/custom/shade
 .oh-my-zsh/themes/stimac.zsh-theme
 .oh-my-zsh/themes/material-syntax-highlighter.zsh
